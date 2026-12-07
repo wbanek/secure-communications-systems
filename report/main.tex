@@ -1,0 +1,96 @@
+% ============================================================================
+%  AAA with RADIUS -- project report
+%  Compile with pdfLaTeX + BibTeX (Overleaf: Menu -> Compiler: pdfLaTeX)
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\usepackage{float}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% Same first-line indent for every paragraph, also after headings
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+
+% ---------------------------------------------------------------------------
+%  Figures: a missing screenshot renders as a framed placeholder,
+%  so the document always compiles
+% ---------------------------------------------------------------------------
+\graphicspath{{figures/}}
+\newcommand{\screenshot}[2][\linewidth]{%
+  \IfFileExists{figures/#2}%
+    {\includegraphics[width=#1]{#2}}%
+    {\fbox{\parbox[c][4cm][c]{0.9\linewidth}{\centering\ttfamily missing: figures/\detokenize{#2}}}}%
+}
+
+% ---------------------------------------------------------------------------
+%  Code listings
+% ---------------------------------------------------------------------------
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  rulecolor=\color{black!40},
+  backgroundcolor=\color{black!3},
+  commentstyle=\color{black!55}\itshape,
+  showstringspaces=false,
+  tabsize=4,
+  captionpos=t,
+  aboveskip=10pt,
+  belowskip=8pt
+}
+\lstdefinelanguage{raddb}{
+  morecomment=[l]{\#},
+  morestring=[b]",
+  sensitive=true
+}
+\renewcommand{\lstlistingname}{Listing}
+\crefname{lstlisting}{Listing}{Listings}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+% ---------------------------------------------------------------------------
+\title{AAA with RADIUS: Securing RADIUS Transport with RadSec\\and User Authentication with EAP}
+% TODO: fill in the second author, course name and supervisor
+\author{Wiktor Banek \and [Second Author]\\[4pt]
+  \small Secure Communications Systems, [Faculty / University]\\
+  \small Supervisor: [Supervisor]}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/00-abstract}
+
+\tableofcontents
+
+
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-testbed}
+\input{sections/04-experiments}
+\input{sections/05-conclusions}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

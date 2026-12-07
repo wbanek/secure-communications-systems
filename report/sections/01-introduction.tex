@@ -1,0 +1,10 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Authentication, Authorization and Accounting (AAA) decides who may use a network, on what terms and for how long. In most organisations it is provided by the Remote Authentication Dial-In User Service (RADIUS) protocol~\cite{rfc2865}: access points, switches and VPN gateways, called Network Access Servers (NAS), forward user credentials to a central RADIUS server and enforce its decision. RADIUS is also the backbone of eduroam.
+
+The classic transport of RADIUS is UDP with attributes in clear text, protected only by MD5 and a shared secret. In 2024 the Blast-RADIUS attack showed that an on-path attacker can forge an Access-Accept in minutes~\cite{blastradius}. The Internet Engineering Task Force (IETF) is therefore standardising RADIUS over Transport Layer Security (TLS) and Datagram TLS (DTLS), known as RadSec~\cite{radiusdtlsbis}, and proposes to deprecate RADIUS over UDP~\cite{deprecatingradius}.
+
+The goal of the project is to demonstrate current FreeRADIUS~\cite{freeradius} features that secure AAA, together with the daloRADIUS panel~\cite{daloradius}. The objectives are to build a reproducible testbed with a database and a web panel, to secure the NAS-to-server link with RadSec and mutual certificate authentication, to deploy three Extensible Authentication Protocol (EAP) methods, and to show on captured traffic what an eavesdropper can learn in each configuration.
+
+The methodology is experimental. All components run as Docker containers on one host, the NAS is emulated with \code{radtest} and radsecproxy, and the Wi-Fi client with \code{eapol\_test}. Each experiment is documented with server logs and with captures analysed in Wireshark. \Cref{sec:background} introduces the protocols, \cref{sec:testbed} describes the testbed, \cref{sec:experiments} presents the experiments and \cref{sec:conclusions} concludes the report.

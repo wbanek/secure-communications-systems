@@ -1,0 +1,4 @@
+\begin{abstract}
+\noindent
+The Remote Authentication Dial-In User Service (RADIUS) protocol controls access to most enterprise networks, although its classic transport relies on MD5 and a shared secret. This report presents a containerised testbed with FreeRADIUS, MariaDB and the daloRADIUS panel that secures RADIUS on two layers: RadSec (RADIUS over Transport Layer Security 1.3) with mutual certificate authentication protects the link between the Network Access Server and the server, and three Extensible Authentication Protocol methods (EAP-TLS, PEAP-MSCHAPv2 and EAP-TTLS/PAP) protect user credentials. Captures analysed in Wireshark show that classic RADIUS exposes user names and, given the shared secret, passwords, whereas RadSec reveals only TLS records. An untrusted client is rejected during the TLS handshake, and EAP-TLS rejects a valid certificate of another user.
+\end{abstract}

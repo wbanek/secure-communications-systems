@@ -1,0 +1,28 @@
+\section{Background}
+\label{sec:background}
+
+This section introduces the protocols needed to follow the rest of the report: RADIUS and the weaknesses of its classic transport, TLS 1.3 with public key infrastructure, the EAP framework, and RadSec, which combines RADIUS with TLS.
+
+\subsection{RADIUS and its weaknesses}
+\label{sec:bg-radius}
+
+RADIUS is a client--server protocol in which the client is the NAS and the server holds the user database and the access policy~\cite{rfc2865}. The NAS sends an Access-Request to UDP port 1812 on behalf of the user, and the server answers with an Access-Accept (possibly carrying attributes such as \code{Session-Timeout}), an Access-Reject, or an Access-Challenge when more round trips are needed. Accounting messages are sent to UDP port 1813. Every attribute is encoded as a type, a length and a value, and the server accepts packets only from known clients, identified by IP address and authenticated with a shared secret.
+
+In the Password Authentication Protocol (PAP) the password is hidden by an exclusive OR with \(\mathrm{MD5}(\mathit{secret} \,\|\, \mathit{Request\ Authenticator})\), where the authenticator is a random value sent in clear text~\cite{rfc2865}. This construction has three weaknesses. All other attributes, including the user name and the station Media Access Control (MAC) address, travel in clear text. Anyone who knows the shared secret can recover passwords from recorded traffic, and a weak secret can be found by an offline dictionary attack on a single packet. Finally, integrity relies on ad hoc MD5 constructions: the Blast-RADIUS attack forges an Access-Accept by computing an MD5 chosen-prefix collision without knowing the secret~\cite{blastradius}.
+
+\subsection{TLS 1.3 and public key infrastructure}
+\label{sec:bg-tls}
+
+TLS 1.3~\cite{rfc8446} agrees on keys with an ephemeral Elliptic Curve Diffie--Hellman (ECDHE) exchange, which provides forward secrecy, and encrypts all handshake messages after the Server Hello, including certificates. Identities are proved with X.509 certificates signed by a Certificate Authority (CA). A certificate binds a public key to a subject with a Common Name (CN) and alternative names (SAN); possession of the private key is proved by the CertificateVerify message. In mutual TLS the server also sends a CertificateRequest, so the client must authenticate with its own certificate.
+
+\subsection{EAP}
+\label{sec:bg-eap}
+
+The Extensible Authentication Protocol (EAP)~\cite{rfc3748} carries authentication methods between a supplicant (the user device) and the server, with the NAS acting as a pass-through. Between the NAS and the server EAP is carried in the RADIUS \code{EAP-Message} attribute~\cite{rfc3579}. The project uses three methods. In EAP-TLS~\cite{rfc9190} both parties authenticate with certificates and no password is used; with TLS 1.3 the client certificate is encrypted. PEAP-MSCHAPv2 and EAP-TTLS/PAP establish a server-authenticated TLS tunnel in which the user authenticates with a password, while the outer identity can be anonymous.
+
+A full EAP authentication needs many round trips, which matters when a station moves between access points. The EAP Re-authentication Protocol (ERP) reduces re-authentication to one round trip; Chrabąszcz and Pacyna measured a reduction from about 242~ms for PEAP-MSCHAPv2 to about 22~ms~\cite{chrabaszcz2012erp}.
+
+\subsection{RadSec}
+\label{sec:bg-radsec}
+
+RadSec carries unchanged RADIUS packets inside TLS over TCP port 2083~\cite{rfc6614} or inside DTLS. Both parties authenticate with certificates and the shared secret is fixed to the public value \code{radsec}. The IETF is completing a standards-track replacement of the experimental specifications~\cite{radiusdtlsbis} and proposes to deprecate RADIUS over UDP~\cite{deprecatingradius}; RadSec is already used in eduroam. NAS devices that support only classic RADIUS can use a proxy such as radsecproxy. EAP and RadSec are complementary: EAP protects user credentials end to end, while RadSec protects the whole RADIUS conversation between the NAS and the server.
