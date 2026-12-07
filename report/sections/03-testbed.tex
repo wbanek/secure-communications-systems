@@ -23,7 +23,7 @@ The testbed runs on a laptop (macOS on Apple Silicon) with Docker Desktop and co
   \node[box] (pki) at (6.2,-2.8) {\textbf{pki} (one-shot)\\no network\\OpenSSL};
   \node[box, dashed] (host) at (12.2,-5.3) {\textbf{browser on host}\\localhost:8000};
 
-  \draw[arr] (client) -- node[lbl, above=2pt] {RadSec, TLS 1.3} node[lbl, below=2pt] {or RADIUS/UDP} (fr);
+  \draw[arr] (client) -- node[lbl, above=2pt] {RadSec,TLS 1.2/1.3} node[lbl, below=2pt] {or RADIUS/UDP} (fr);
   \draw[arr] (fr) -- node[lbl, above=3pt] {SQL, TCP 3306} (db);
   \draw[arr] (dalo) -- node[lbl, left=3pt] {SQL, TCP 3306} (db);
   \draw[arr] (host) -- node[lbl, right=3pt] {HTTP} (dalo);
